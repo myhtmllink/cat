@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>猫咪性格趣味测试</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"微软雅黑"}
+body{background:#fff3ee;max-width:600px;margin:0 auto;padding:20px}
+.start-page{display:block}
+.test-page{display:none}
+.res-page{display:none}
+
+/*首页*/
+.start-wrap{background:#fff;border-radius:30px;padding:50px 30px;text-align:center;box-shadow:0 6px 18px #ffdfd260}
+.cat-circle{width:220px;height:220px;background:#ffe9e2;border-radius:50px 50px 50% 50%;margin:0 auto 32px;display:flex;align-items:center;justify-content:center}
+.cat-icon{width:170px}
+#start-btn{background:#ff8c82;color:#fff;border:none;border-radius:99px;padding:15px 52px;font-size:18px;cursor:pointer;margin-top:10px;box-shadow:0 4px 12px #ff948b48}
+.start-tagbox{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 30px}
+.start-tag{background:#ffe9e2;color:#994e47;padding:6px 11px;border-radius:16px;font-size:13px}
+
+/*答题页*/
+.test-wrap{background:#fff;border-radius:30px;padding:30px;box-shadow:0 6px 18px #ffdfd260}
+.top-head{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.head-cat{width:72px}
+.fish-icon{width:52px}
+.q-item{background:#fff7f5;border-radius:18px;padding:16px 20px;margin-bottom:14px;display:flex;align-items:center;gap:12px;cursor:pointer;border:2px solid transparent;transition:0.2s}
+.q-item.active{border-color:#ff8c82;background:#ffe9e2}
+.q-num{width:26px;height:26px;border-radius:50%;background:#ff8c82;color:#fff;text-align:center;line-height:26px;font-size:14px}
+.q-text{flex:1;font-size:15px;color:#444}
+.opt-wrap{margin-top:36px;display:flex;gap:20px;justify-content:center}
+#prev-q,#next-q{border:none;padding:13px 32px;border-radius:99px;font-size:15px;cursor:pointer}
+#prev-q{background:#eee;color:#666}
+#next-q{background:#ff8c82;color:#fff}
+#prev-q:disabled{opacity:0.35;cursor:not-allowed}
+.test-tagbox{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:20px}
+.test-tag{background:#fff7f5;color:#b85c54;padding:5px 9px;border-radius:14px;font-size:12px}
+
+/*结果页*/
+.res-wrap{background:#fff;border-radius:30px;padding:32px;box-shadow:0 6px 18px #ffdfd260}
+.res-title{text-align:center;font-size:24px;color:#552e2a;font-weight:bold;margin-bottom:22px}
+.res-cat-box{width:200px;height:200px;background:#dcebff;border-radius:50px 50px 50% 50%;margin:0 auto 20px;display:flex;align-items:center;justify-content:center}
+.res-cat{width:150px}
+.desc-txt{text-align:center;font-size:16px;color:#77443f;margin-bottom:30px}
+.circle-box{background:#fff7f5;border-radius:22px;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:26px}
+.circle-item{text-align:center}
+.ring{width:110px;height:110px;margin:0 auto 8px;position:relative}
+.ring-bg{width:100%;height:100%;border-radius:50%;border:10px solid #ffe0da;display:flex;align-items:center;justify-content:center}
+.per-num{font-size:26px;color:#d65c52;font-weight:bold}
+.circle-name{font-size:15px;color:#77443f}
+.tag-box{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:26px}
+.tag{background:#ffe9e2;padding:7px 14px;border-radius:22px;font-size:13px;color:#994e47}
+.detail-block{background:#fff7f5;border-radius:20px;padding:20px;margin-bottom:18px}
+.detail-tit{font-weight:bold;color:#b85c54;font-size:17px;margin-bottom:8px}
+.detail-txt{line-height:1.7;color:#553330;font-size:15px}
+.copy-area{background:#fff;border:1px dashed #ffb9b1;border-radius:16px;padding:14px;margin-top:6px}
+.copy-area textarea{width:100%;border:0;outline:none;background:transparent;resize:none;min-height:70px;font-size:14px;color:#444}
+.tips-block{background:#fff;border:1px solid #ffd9d3;border-radius:20px;padding:20px;margin-top:22px}
+.page-btns{display:flex;gap:18px;justify-content:center;margin-top:30px}
+.restart-btn{padding:14px 36px;border-radius:99px;border:none;background:#ff8c82;color:#fff;font-size:15px;cursor:pointer}
+.footer-note{text-align:center;margin-top:24px;color:#aa7973;font-size:13px}
+.soul-text{background:#fffdf8;padding:16px;border-radius:18px;margin:20px 0;color:#91544c;line-height:1.8}
+</style>
+</head>
+<body>
+<!--首页-->
+<div class="start-page" id="startDom">
+    <div class="start-wrap">
+        <div class="cat-circle">
+            <svg class="cat-icon" viewBox="0 0 100 100">
+                <circle cx="50" cy="52" r="38" fill="#f8d8d2"/>
+                <path d="M22 32 Q26 18 38 22 L36 36 Z" fill="#e9b8b0"/>
+                <path d="M78 32 Q74 18 62 22 L64 36 Z" fill="#e9b8b0"/>
+                <circle cx="36" cy="46" r="4.2" fill="#333"/>
+                <circle cx="64" cy="46" r="4.2" fill="#333"/>
+                <ellipse cx="50" cy="56" rx="5" ry="3" fill="#d67068"/>
+                <path d="M28 66 Q50 82 72 66" stroke="#666" fill="none" stroke-width="1.6"/>
+                <circle cx="22" cy="54" r="6" fill="#f8b8b0"/>
+                <circle cx="78" cy="54" r="6" fill="#f8b8b0"/>
+                <path d="M16 68 Q8 78 16 86" fill="#ff9990"/>
+                <path d="M84 68 Q92 78 84 86" fill="#ff9990"/>
+            </svg>
+        </div>
+        <h2 style="color:#773c37;margin-bottom:12px">🐱猫咪性格趣味测试</h2>
+        <p style="color:#aa726c;margin-bottom:16px">测一测你家猫咪是什么小性格～</p>
+        <!--首页八种结果标签-->
+        <div class="start-tagbox">
+            <span class="start-tag">纯爱恋爱脑</span>
+            <span class="start-tag">高冷霸总猫</span>
+            <span class="start-tag">家规霸主猫</span>
+            <span class="start-tag">戏精小猫咪</span>
+            <span class="start-tag">窝里横霸王</span>
+            <span class="start-tag">贴身跟屁虫</span>
+            <span class="start-tag">佛系室友猫</span>
+            <span class="start-tag">百变全能猫</span>
+        </div>
+        <button id="start-btn">开始测试</button>
+    </div>
+</div>
+
+<!--答题页-->
+<div class="test-page" id="testDom">
+    <div class="test-wrap">
+        <div class="top-head">
+            <svg class="head-cat" viewBox="0 0 70 70">
+                <circle cx="35" cy="36" r="28" fill="#f8d8d2"/>
+                <circle cx="26" cy="32" r="3.5" fill="#333"/>
+                <circle cx="44" cy="32" r="3.5" fill="#333"/>
+                <ellipse cx="35" cy="42" rx="4" ry="2.5" fill="#d67068"/>
+            </svg>
+            <svg class="fish-icon" viewBox="0 0 50 50">
+                <path d="M12 25 Q28 12 42 25 Q28 38 12 25" fill="#b3d8ff"/>
+                <circle cx="38" cy="25" r="3" fill="#333"/>
+            </svg>
+            <span style="font-size:18px;color:#663833">答题 <span id="pageNum">1</span>/20</span>
+        </div>
+        <!--测试页顶部八种标签-->
+        <div class="test-tagbox">
+            <span class="test-tag">纯爱恋爱脑</span>
+            <span class="test-tag">高冷霸总</span>
+            <span class="test-tag">家规霸主</span>
+            <span class="test-tag">戏精小猫</span>
+            <span class="test-tag">窝里横</span>
+            <span class="test-tag">贴身挂件</span>
+            <span class="test-tag">佛系室友</span>
+            <span class="test-tag">百变全能</span>
+        </div>
+        <div id="qBox"></div>
+        <div class="opt-wrap">
+            <button id="prev-q" disabled>上一题</button>
+            <button id="next-q">下一题</button>
+        </div>
+    </div>
+</div>
+
+<!--结果单页-->
+<div class="res-page" id="resDom">
+    <div class="res-wrap">
+        <div class="res-title" id="resName">纯爱战神·恋爱脑晚期</div>
+        <div class="res-cat-box">
+            <svg class="res-cat" viewBox="0 0 100 100">
+                <circle cx="50" cy="52" r="38" fill="#dcebff"/>
+                <path d="M22 32 Q26 18 38 22 L36 36 Z" fill="#b8d2f2"/>
+                <path d="M78 32 Q74 18 62 22 L64 36 Z" fill="#b8d2f2"/>
+                <circle cx="36" cy="46" r="4.2" fill="#333"/>
+                <circle cx="64" cy="46" r="4.2" fill="#333"/>
+                <ellipse cx="50" cy="56" rx="5" ry="3" fill="#689cd6"/>
+                <path d="M28 66 Q50 82 72 66" stroke="#555" fill="none" stroke-width="1.6"/>
+                <circle cx="22" cy="54" r="6" fill="#b8d2f2"/>
+                <circle cx="78" cy="54" r="6" fill="#b8d2f2"/>
+                <path d="M16 68 Q8 78 16 86" fill="#82b8ff"/>
+                <path d="M84 68 Q92 78 84 86" fill="#82b8ff"/>
+            </svg>
+        </div>
+        <div class="desc-txt" id="starTxt">粘人指数 ★★★★★</div>
+        <div class="circle-box" id="circleWrap"></div>
+        <div class="tag-box" id="tagWrap"></div>
+        <div id="detailWrap"></div>
+        <!--暖心感人寄语区块-->
+        <div class="soul-text" id="soulBox"></div>
+        <div class="page-btns">
+            <button class="restart-btn" id="restartBtn">重新测试</button>
+        </div>
+        <div class="footer-note">趣味测试仅供铲屎官娱乐 · 珍惜家里小猫咪</div>
+    </div>
+</div>
+
+<script>
+const qList=[
+"下班开门回家，猫咪什么反应？",
+"撕开零食包装袋发出哗啦声响？",
+"你主动伸手抱起猫咪？",
+"家里来访陌生客人？",
+"你卧床休息，猫咪选择在哪睡觉？",
+"你低头玩手机、伏案忙工作？",
+"不小心一脚踩到猫咪小爪子？",
+"深夜凌晨，猫咪日常作息？",
+"你出门一整天不在家？",
+"拿起梳子给猫咪梳毛发？",
+"家里添置全新逗猫玩具？",
+"上厕所顺手关上房门？",
+"猫咪打翻水杯/摆件闯大祸？",
+"躺在床上招手呼唤猫咪过来？",
+"家中新来别的小宠物？",
+"你生病卧床浑身没力气？",
+"猫粮突然更换全新口味？",
+"你坐在桌边涂抹护肤品？",
+"窗外小鸟落在窗台路过？",
+"你穿鞋整装准备出门外出？"
+]
+const optList=[
+["百米冲刺扑门口，围着腿疯狂呼噜蹭毛A","眼皮抬一下，继续瘫睡，仿佛你是透明人B","堵死过道，不摸够就寸步不让，拦路碰瓷C","假装高冷躲暗处，偷偷探头瞄你动向D"],
+["光速贴贴，喵喵撒娇，整只猫挂身上A","毫无波澜，干饭随缘，零食诱惑无效B","上手扒裤腿，野蛮索要，不给就缠到崩溃C","大眼睛无辜卖萌，全是套路骗罐头D"],
+["全身瘫软成面条，随便揉搓呼噜震天A","忍耐几秒蓄力，找准时机立马越狱逃跑B","自主调整姿势，抢占最舒服的体位C","假意躲闪欲擒故纵，没过多久主动贴过来D"],
+["社牛上线，挨个蹭手讨摸摸，自来熟A","光速隐身钻床底，全程不露脸当失踪猫B","巡视全屋绕圈，宣示家里地盘主权C","时隐时现，花式出场抢夺全场关注度D"],
+["蜷缩胸口，贴着心跳睡觉，安全感拉满A","睡床尾远端，保持安全社交距离B","霸占枕头，抢占床头C位，挤得你没地方躺C","反复上床下床来回蹦迪，主打一个折腾人D"],
+["趴在手边静静陪护，安安静静不捣乱A","自顾埋头大睡，彻底无视你的存在B","卧键盘/手机上，强行打断你的工作C","蹭胳膊蹭手背，装困撒娇索要陪伴D"],
+["小声委屈哼唧，转头继续黏着你不记仇A","躲角落自闭疗伤，独自生闷气半天B","哈气警告记小本本，短时间冷淡疏远C","夸张惨叫碰瓷，借机骗零食弥补受伤心灵D"],
+["乖乖卧枕边熟睡，整夜安稳陪睡A","窝自己小窝安睡，互不打扰作息自由B","全屋疯狂跑酷，凌晨踩脸蹦迪扰民C","断断续续玩耍，时不时巡视房间查岗D"],
+["死守门口，从天亮等到天黑坐等回家A","该吃吃该睡睡，独自生活潇洒自在B","拆家捣乱发泄怨气，报复晚回家的你C","见到回家立刻装委屈，求摸摸求安慰D"],
+["全程乖乖不动，随便梳遍全身毛发A","忍耐片刻，瞅准空档立马溜之大吉B","挑剔躲躲闪闪，梳错位置立刻躲开C","忽乖忽闹阴晴不定，全看当日心情D"],
+["叼玩具递手边，非要拉着铲屎官组队玩耍A","扫一眼毫无兴致，玩具直接沦为摆设B","独占玩具严防触碰，这是本猫专属资产C","卖力秀操作表演，疯狂卖萌求夸奖D"],
+["安静蹲守门外，安安静静等开门A","就近原地趴下，随缘等候不闹腾B","不停挠门喵喵叫，非要进屋全程监视C","一会挠门一会闲逛，反复横跳折腾D"],
+["耷拉耳朵低头认错，乖乖挨训不反抗A","扭头假装无事发生，演技直接封神B","装傻甩锅四处张望，装作不是自己干的C","立刻开启卖萌模式，靠可爱抵消责罚D"],
+["飞速冲刺扑进怀里，疯狂贴贴呼噜A","原地瘫着一动不动，懒得移步半步B","慢悠悠踱步观望，等着你主动哄它C","试探慢慢靠近，欲擒故纵吊着你胃口D"],
+["好奇温柔凑上前，主动社交交朋友A","远远蹲坐观望，保持安全距离戒备B","低吼炸毛警惕，生怕铲屎官被抢走C","忽凶忽怂反复横跳，慢慢试探底线D"],
+["寸步不离贴身陪护，整夜守在枕边A","照常吃喝玩乐，完全自顾自玩耍B","不停蹭手蹭脸，求陪伴求安抚C","故作虚弱可怜，趁机骗额外罐头D"],
+["默默适应新粮，老老实实干饭A","口味不合直接绝食抗议，誓死不吃B","满地打滚闹脾气，逼你换回旧猫粮C","委屈卖惨博同情，套路加餐零食D"],
+["轻蹭手背好奇嗅闻，研究奇怪味道A","冷眼旁观毫无兴致，懒得搭理B","扒拉瓶瓶罐罐，主打一个疯狂捣乱C","歪头卖萌撒娇，讨要顺手摸摸D"],
+["靠在你身边，一起静静趴在窗边眺望A","瞟一眼毫无兴趣，扭头继续躺平睡觉B","扑窗躁动抓狂，一心想要捕猎小鸟C","原地蹦跳扑空，现场上演捕猎大戏D"],
+["死死抱住裤腿，舍不得你离家出门A","淡定目送离开，毫无半点留恋B","堵死玄关大门，强行阻拦出门步伐C","耷拉脑袋装失落，用可怜拖延出门D"]
+]
+
+const startDom=document.getElementById('startDom');
+const testDom=document.getElementById('testDom');
+const resDom=document.getElementById('resDom');
+const qBox=document.getElementById('qBox');
+const pageNum=document.getElementById('pageNum');
+const prevQ=document.getElementById('prev-q');
+const nextQ=document.getElementById('next-q');
+const startBtn=document.getElementById('start-btn');
+const restartBtn=document.getElementById('restartBtn');
+const soulBox=document.getElementById('soulBox');
+
+let curQ=0,score={A:0,B:0,C:0,D:0},total=qList.length;
+let selectVal = "";
+
+//优化精准写实+新增暖心感人文案
+const resultConfig={
+A:{
+name:"纯爱战神·恋爱脑晚期",
+star:"★★★★★ 超粘人恋爱脑",
+desc:"你家猫咪满心满眼只有主人，每天守在玄关等你下班，被误伤也不会记仇，睡觉偏爱趴在胸口贴着心跳，只要你坐下就立刻贴贴呼噜，分离容易低落不安，是全身心依赖你的小宝贝。",
+talk:"宝，我今天输液了，输的是想你的夜。",
+copy:"猫咪测试结果：纯爱战神·恋爱脑晚期\n依恋@A%｜高冷@B%｜支配@C%｜戏精@D%\n恋爱脑小猫咪，全世界最黏我～",
+tip:"猫咪极易分离焦虑，不要长时间独自留家，离家放置带有主人气味衣物，日常多睡前抚摸陪伴。",
+soul:"它短短十几年一生，全部赌注押在你身上。没有繁杂心思，一生所求不过三餐温饱与你的陪伴，往后岁岁，请好好偏爱这个满心是你的小家伙。"
+},
+B:{
+name:"高冷霸总·嘴硬王者",
+star:"★☆☆☆☆ 独立小猫",
+desc:"猫咪外表冷淡不爱黏人，平时自己睡觉玩耍，很少主动求抱抱，但会默默蹲在远处偷看你，不喜欢强行搂抱，有自己的独处边界，需要慢慢用零食建立信任。",
+talk:"人类，你成功引起我的注意。",
+copy:"猫咪测试结果：高冷霸总·嘴硬王者\n依恋@A%｜高冷@B%｜支配@C%｜戏精@D%\n外表高冷内心偷偷依赖我的傲娇猫猫",
+tip:"顺其自然相处，不要强行搂抱打扰，用零食、逗猫棒慢慢拉近距离。",
+soul:"它不善言辞不懂撒娇，爱意藏在暗处，悄悄注视你的日常。看似冷淡疏离，却把安稳的余生托付给你，慢热的温柔，需要你慢慢细心发现。"
+},
+C:{
+name:"控制狂魔·家规霸主",
+star:"★★☆☆☆ 占有欲超强",
+desc:"家里的老大，霸占床铺、沙发、零食，不准别的宠物靠近主人，出门会拦路阻拦，家里物品摆放都要顺着它心意，领地意识极强，喜欢掌控家里所有日常。",
+talk:"在这个家，我说的话就是家规。",
+copy:"猫咪测试结果：控制狂魔·家规霸主\n依恋@A%｜高冷@B%｜支配@C%｜戏精@D%\n全家老大，家里规矩全由猫咪说了算",
+tip:"定点喂食固定作息，建立家庭规矩，不要一味纵容猫咪霸占家居。",
+soul:"霸道源于害怕失去，霸占你的所有，只是怕哪天被你丢下。它用蛮横守护归属感，在小小的家里，你就是它全世界唯一的依靠。"
+},
+D:{
+name:"戏精影帝·套路小猫",
+star:"★★★☆☆ 机灵表演家",
+desc:"天生演技派，犯错装委屈、想吃零食就可怜叫唤，没病装虚弱骗罐头，擅长用无辜脸蛋套路铲屎官，心思活络很会察言观色拿捏你。",
+talk:"导演，再来一遍，眼神还不够无辜。",
+copy:"猫咪测试结果：戏精影帝·套路小猫\n依恋@A%｜高冷@B%｜支配@C%｜戏精@D%\n全身上下都是小心机的戏精猫猫",
+tip:"杜绝撒娇就投喂零食，避免猫咪养成碰瓷骗吃的坏习惯。",
+soul:"所有的小心机都是讨好，表演委屈只为获得你的关注。小小的它不懂别的谋生，只能靠撒娇讨生活，你的温柔便是它全部的避风港湾。"
+},
+CD:{
+name:"窝里横·双面小霸王",
+star:"★★★☆☆ 反差暴躁",
+desc:"在外胆小怕生人，来客立刻躲角落，在家随心所欲闹脾气，拆家、乱叫、怼主人，只把坏脾气留给最信任的家人，典型对外怂对内凶。",
+talk:"外面太吓人，只有欺负你才有安全感。",
+copy:"猫咪测试结果：窝里横·双面小霸王\n依恋@A%｜高冷@B%｜支配@C%｜戏精@D%\n对外胆小窝里凶的反差小猫咪",
+tip:"多带猫咪接触陌生人减少应激，犯错及时温和纠正，改善暴躁脾气。",
+soul:"外界满是惶恐与不安，唯有在你身边才敢卸下防备展露脾气。它知道无论怎样胡闹，你永远不会丢下它，你是它穷尽一生的安全感来源。"
+},
+AC:{
+name:"粘人挂件·贴身跟屁虫",
+star:"★★★★☆ 粘人小可爱",
+desc:"人形挂件猫，做饭、上厕所、洗澡全程尾随，寸步不离，主人离开就焦躁，喜欢趴在手边、腿上休息，时时刻刻需要主人陪伴。",
+talk:"你去哪我去哪，你就是我的专属猫爬架。",
+copy:"猫咪测试结果：粘人挂件·贴身跟屁虫\n依恋@A%｜高冷@B%｜支配@C%｜戏精@D%\n走到哪粘到哪的贴身小挂件",
+tip:"从小训练独处，搭配啃咬玩具分散注意力，缓解分离焦虑乱叫。",
+soul:"步步相随寸步不离，不是纠缠，是生怕转眼就失去你。它的世界很小，小到只能装下一个你，余生漫漫，请接纳这份沉甸甸的偏爱。"
+},
+BD:{
+name:"合租室友·佛系独居猫",
+star:"★☆☆☆☆ 佛系独处",
+desc:"和你合租相处，平时互不打扰，各自过日子，只有开饭碰面，不粘人不捣乱，安静省心，需要互动才偶尔亲近。",
+talk:"猫粮准时上交，铲屎按期完成，我们就是好室友。",
+copy:"猫咪测试结果：合租室友·佛系独居猫\n依恋@A%｜高冷@B%｜支配@C%｜戏精@D%\n互不打扰、按时干饭的室友猫猫",
+tip:"备好足量生活用品，偶尔玩耍互动维系感情即可。",
+soul:"克制距离，默默相伴，不黏人不添麻烦，安静陪你走过四季。它尊重你的生活节奏，悄悄守候在同一屋檐，平淡日子因它多一份安稳暖意。"
+},
+OTHER:{
+name:"六边形全能·百变小猫咪",
+star:"★★★★☆ 性格盲盒",
+desc:"性格多变，今天粘人撒娇、明天高冷自闭，偶尔霸道占地、时不时卖萌演戏，每天状态不一样，像开盲盒一样。",
+talk:"小孩子才做选择，本猫全部都要。",
+copy:"猫咪测试结果：六边形全能·百变小猫咪\n依恋@A%｜高冷@B%｜支配@C%｜戏精@D%\n性格盲盒，每天拆不一样的猫猫",
+tip:"丰富玩具种类，定期更换互动玩法，满足猫咪多变好奇心。",
+soul:"多变模样是它小心翼翼的试探，用不同性格贴近你的喜怒哀乐。短短十余年陪伴，它用尽所有模样，陪你走完细碎人间烟火。"
+}
+}
+
+function renderQ(){
+    selectVal = "";
+    let optHtml=''
+    optList[curQ].forEach((item,idx)=>{
+        let val=item.slice(-1);
+        let text=item.slice(0,-1);
+        optHtml+=`<div class="q-item" data-val="${val}">
+        <span class="q-num">${idx+1}</span>
+        <span class="q-text">${text}</span>
+        </div>`
+    })
+    qBox.innerHTML=`<p style="font-size:17px;color:#553330;margin-bottom:20px">${curQ+1}. ${qList[curQ]}</p>`+optHtml
+    pageNum.innerText=curQ+1
+    prevQ.disabled=curQ<=0
+    document.querySelectorAll('.q-item').forEach(item=>{
+        item.onclick=function(){
+            document.querySelectorAll('.q-item').forEach(i=>i.classList.remove('active'))
+            this.classList.add('active')
+            selectVal=this.dataset.val
+            score[selectVal]++
+            setTimeout(()=>{
+                if(curQ<total-1){
+                    curQ++
+                    renderQ()
+                }else{
+                    calcResult()
+                }
+            },300)
+        }
+    })
+}
+renderQ()
+
+startBtn.onclick=()=>{
+    startDom.style.display='none';testDom.style.display='block'
+}
+prevQ.onclick=()=>{
+    if(selectVal) score[selectVal]--
+    curQ--;renderQ()
+}
+nextQ.onclick=()=>{
+    if(!selectVal){alert("请选择一项答案");return}
+    if(curQ<total-1){
+        curQ++;renderQ()
+    }else{
+        calcResult()
+    }
+}
+restartBtn.onclick=()=>{
+    curQ=0;score={A:0,B:0,C:0,D:0}
+    startDom.style.display='block';testDom.style.display='none';resDom.style.display='none'
+    renderQ()
+}
+
+function calcResult(){
+    testDom.style.display='none';resDom.style.display='block'
+    const A=score.A,B=score.B,C=score.C,D=score.D
+    const all=A+B+C+D
+    const pA=all===0 ? "0.0" : ((A/all)*100).toFixed(1)
+    const pB=all===0 ? "0.0" : ((B/all)*100).toFixed(1)
+    const pC=all===0 ? "0.0" : ((C/all)*100).toFixed(1)
+    const pD=all===0 ? "0.0" : ((D/all)*100).toFixed(1)
+    const max=Math.max(A,B,C,D)
+    let resKey;
+    if(A==max&&A>B&&A>C&&A>D)resKey="A"
+    else if(B==max&&B>A&&B>C&&B>D)resKey="B"
+    else if(C==max&&C>A&&C>B&&C>D)resKey="C"
+    else if(D==max&&D>A&&D>B&&D>C)resKey="D"
+    else if(C>=max-1&&D>=max-1)resKey="CD"
+    else if(A>=max-1&&C>=max-1)resKey="AC"
+    else if(B>=max-1&&D>=max-1)resKey="BD"
+    else resKey="OTHER"
+    const r=resultConfig[resKey]
+    document.getElementById('resName').innerText=r.name
+    document.getElementById('starTxt').innerText=r.star
+    document.getElementById('circleWrap').innerHTML=`
+    <div class="circle-item"><div class="ring"><div class="ring-bg"><span class="per-num">${pA}%</span></div></div><div class="circle-name">依恋占比</div></div>
+    <div class="circle-item"><div class="ring"><div class="ring-bg"><span class="per-num">${pB}%</span></div></div><div class="circle-name">高冷占比</div></div>
+    <div class="circle-item"><div class="ring"><div class="ring-bg"><span class="per-num">${pC}%</span></div></div><div class="circle-name">支配占比</div></div>
+    <div class="circle-item"><div class="ring"><div class="ring-bg"><span class="per-num">${pD}%</span></div></div><div class="circle-name">戏精占比</div></div>
+    `
+    let tagArr=[]
+    if(A>=5)tagArr.push('💖粘人依恋')
+    if(B>=5)tagArr.push('😎高冷独立')
+    if(C>=5)tagArr.push('👑领地占有')
+    if(D>=5)tagArr.push('🎭戏精机灵')
+    if(A>=3&&B>=3)tagArr.push('🤍忽冷忽热')
+    if(C>=3&&D>=3)tagArr.push('🖤反差性格')
+    document.getElementById('tagWrap').innerHTML=tagArr.map(i=>`<span class="tag">${i}</span>`).join('')
+    let copyText=r.copy.replace(/@A%/g,pA+'%').replace(/@B%/g,pB+'%').replace(/@C%/g,pC+'%').replace(/@D%/g,pD+'%')
+    let html=`
+<div class="detail-block">
+<div class="detail-tit">✨性格解析</div>
+<div class="detail-txt">${r.desc}</div>
+</div>
+<div class="detail-block">
+<div class="detail-tit">💬猫咪口头禅</div>
+<div class="detail-txt">${r.talk}</div>
+</div>
+<div class="detail-block">
+<div class="detail-tit">📤朋友圈一键复制</div>
+<div class="copy-area"><textarea readonly onclick="this.select()">${copyText}</textarea></div>
+</div>
+<div class="tips-block">
+<div class="detail-tit">📌饲养小贴士</div>
+<div class="detail-txt">${r.tip}</div>
+</div>
+`
+    document.getElementById('detailWrap').innerHTML=html
+    //载入暖心走心文案
+    soulBox.innerText=r.soul
+}
+</script>
+</body>
+</html>
